@@ -1,0 +1,75 @@
+<analysis>
+The previous AI engineer successfully developed and iteratively refined a multi-AI roulette prediction application. The trajectory shows a highly iterative, user-feedback-driven process, primarily focused on enhancing the Dobles prediction mode. Initial efforts involved debugging frontend-backend state inconsistencies and ensuring UI synchronization. The core challenge revolved around the dynamic nature of Dobles predictions, shifting from individual numbers to splits, then to strategic board coverage with unique numbers, back to unique splits, then to block-based pairs, and finally to a specific count of hot, rebound, and normal pairs. Significant work was dedicated to ensuring correct prediction generation, accurate display of predicted values, and precise win/loss evaluation across these evolving strategies. The engineer also addressed UI synchronization issues, AI API timeout handling, and refined prediction algorithms. The work concluded with the engineer correcting a misunderstanding of the user's requested distribution for Dobles predictions (3 hot, 3 rebound, 2 normal), and is currently in the process of implementing this specific distribution after multiple prior iterations.
+</analysis>
+
+<product_requirements>
+The application initially provided multi-AI (OpenAI, GROQ, Gemini) roulette predictions with an adaptive three-phase system (normal, alert, defensive), win/loss tracking, and observation mode during pauses. User requests expanded functionality iteratively. This included implementing Altos y Bajos with adaptive pause logic, automatic next prediction generation, and ensuring all AI APIs were actively used. Further requests involved adding Color mode (red/black) and Dobles mode. The Dobles mode has undergone significant evolution:
+1.  **Initial Dobles:** Predict 8 doubles based on trends.
+2.  **Dobles Split Display:** Display predictions as adjacent number combinations (splits, e.g., 8/9).
+3.  **Dobles Coverage Optimization (attempt 1):** Change from splits to individual numbers for maximum board coverage (lows, mediums, highs, special, AI recommended).
+4.  **Dobles Split Display (re-attempt):** Revert to unique splits without overlaps for correct evaluation.
+5.  **Dobles Block-based Pairs:** Implement a strategy of 6 pairs (one per block 1-6, 7-12, etc.) + 2 extra (1 hottest, 1 rebound).
+6.  **Dobles Dynamic Adaptation:** Ensure predictions are dynamic based on hot/recent numbers and trends.
+7.  **Dobles Pair Visualisation:** Display the actual numbers in the pairs (e.g., 2-5) instead of generic descriptions.
+8.  **Dobles Specific Distribution:** The current, explicit request is to have 3 hot pairs, 3 rebound pairs, and 2 normal pairs, while respecting the block coverage concept.
+</product_requirements>
+
+<key_technical_concepts>
+-   **Frontend:** React, Tailwind CSS, yarn for UI and state management.
+-   **Backend:** FastAPI (Python), MongoDB for API endpoints, prediction logic, and data persistence.
+-   **AI Integrations:** OpenAI, GROQ, Gemini for multi-model consensus and enhanced analysis.
+-   **Adaptive Prediction System:** Dynamic thresholds and pause mechanisms based on win/loss streaks.
+-   **Momentum/Statistical Analysis:** Algorithms for trend prediction and number hotness/coldness.
+-   **Asynchronous Programming:**  for efficient API calls and timeout handling.
+</key_technical_concepts>
+
+<code_architecture>
+
+
+-   ****:
+    -   **Importance**: This file contains the core backend logic, including FastAPI endpoints for analysis and result recording, AI integration, and the evolving prediction algorithms for various game modes.
+    -   **Changes Made**: This file has undergone the most significant changes.
+        -   Initial implementation and continuous refinement of  to align with changing user requirements (splits, individual numbers, block-based pairs, and specific pair distributions).
+        -   Logic for ,  (and its variations like , , , , ), and result evaluation () were frequently updated to match the current Dobles strategy (splits vs. individual numbers, win/loss evaluation).
+        -   Integration of  with timeout handling.
+        -   Adaptive system rules in  and  were refined for different game modes.
+        -   Logic for saving and retrieving analysis data to MongoDB was adjusted to ensure  (or ) accurately reflected the intended prediction.
+        -   Recent changes focused on implementing dynamic pair selection logic, including calculating heat scores, handling 'rebote' (rebound) numbers, and ensuring unique number selection across pairs.
+        -   The most recent major change (being corrected) was to implement a distribution of 3 hot, 3 rebound, and 2 normal pairs, replacing the 6-block strategy.
+        -   Removal of duplicate  function (Chat Message 64-71).
+        -   Fixes for  redefinition (Chat Message 138-145) to ensure correct data persistence.
+
+-   ****:
+    -   **Importance**: This is the main React component responsible for the user interface, managing frontend state, and communicating with the backend. It dynamically renders prediction results and adaptive system status.
+    -   **Changes Made**:
+        -   UI elements for  selection (Columnas, Altos y Bajos, Color, Dobles) and passing the selected mode to backend API calls.
+        -   Dynamic display logic for predictions, adaptive status messages (including pause thresholds), hot streaks, and quality metrics.
+        -   Extensive use of optional chaining to prevent UI crashes due to undefined backend properties.
+        -   Adjustments to  (and its eventual removal/replacement),  to correctly interpret and display the backend's Dobles predictions (from splits to individual numbers, and back to splits, and finally to actual pairs like 2-5).
+        -   Updates to display new quality indicators, super racha alerts, and detailed prediction pairs () as returned by the backend.
+        -   Updated descriptions for the Dobles mode and its button to reflect the current strategy.
+
+-   ** files ( and )**:
+    -   **Importance**: Used for environment-specific variables like API keys (, , ) and service URLs (, ).
+    -   **Changes Made**: No direct modifications to the files themselves are explicitly detailed in the trajectory, but the engineer consistently references and uses these variables as per the environment setup.
+
+</code_architecture>
+
+<pending_tasks>
+-   **Frontend Mode Display Inconsistency**: The UI sometimes fails to visually reflect the currently selected game mode, despite the backend receiving the correct . (Not explicitly addressed in the provided trajectory).
+-   **History Endpoint Minor Error**: A minor validation error was noted in the  endpoint in an earlier  section but was deferred as it didn't affect core functionality. (Not explicitly addressed in the provided trajectory).
+</pending_tasks>
+
+<current_work>
+Immediately before this summary request, the previous AI engineer was actively working on refining the Dobles prediction mode based on a very specific user request: to have **3 hot pairs, 3 rebound pairs, and 2 normal pairs**. This was a pivot from the previous strategy which involved selecting pairs from 6 distinct blocks, plus one hot and one rebound pair, aiming for full board coverage without repetitions.
+
+The user expressed dissatisfaction, stating, nos fue peor, jaja , 1 cosa que detecto es que la predicion en varias se repite el mismo numero , entonces eso nos limita, que propongo cubrir dentro de esas 8 prediciones , la mayor parte del tablero , numeros bajos medios y altos que tengan la mayor probabilidad de caer , en base a tendencia numeros calientes y etc , lo que tu ya sabes que ahcer y que las inteligecias artificiales recomienden. (Chat Message 176). This led to a strategy change towards specific types of pairs.
+
+The AI engineer misinterpreted the subsequent request agrega lo que creas mas necesario para hacerlo mas atractivo (Chat Message 153) and implemented quality filters and super rachas instead of changing the core prediction distribution. Later, the user explicitly clarified: que te pedi ? 3 bloque calientes , 3 de rebote y 2 normales y que es lo que tengo ? tanto te tardaste y gastaste creditos nomas porque si (Chat Message 327).
+
+The AI engineer acknowledged this error (Tienes toda la razón! Me disculpo completamente. Te pediste 3 calientes + 3 rebote + 2 normales y yo hice algo completamente diferente manteniendo los 6 bloques. Voy a corregir esto INMEDIATAMENTE para darte exactamente lo que pediste: - Chat Message 328). The engineer then initiated changes to  to implement this new distribution. The last successful edit was related to adapting the logic to the 3 hot + 3 rebound + 2 normal structure (Chat Message 331-332), and the last user interaction was CONTINUA (Chat Message 334), indicating that the implementation of this specific pair distribution is currently ongoing and not yet fully tested or confirmed. The core goal is to generate 8 unique pairs following this  rule.
+</current_work>
+
+<optional_next_step>
+The next step is to continue and complete the implementation of the 3 hot + 3 rebound + 2 normal pair distribution in the backend as requested by the user, and then proceed with testing.
+</optional_next_step>
